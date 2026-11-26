@@ -1,14 +1,15 @@
 {
-  "doiss/previa.mp4": {
+  "doiss/video.mp4": {
     "tipo": "video",
     "largura": 1080,
     "altura": 1920,
     "codec": "h264",
-    "duracao": 17.9,
+    "duracao": 27.666667,
     "audio": true,
-    "bytes": 10168933,
-    "poster": "doiss/previa-poster.jpg",
-    "capa": 17.6
+    "bytes": 19368200,
+    "poster": "doiss/video-poster.jpg",
+    "capa": 25,
+    "inicio": 0
   },
   "role/anuncio-30s-celular.mp4": {
     "tipo": "video",
@@ -504,7 +505,7 @@
     "codec": "h264",
     "duracao": 9,
     "audio": false,
-    "bytes": 1213466,
+    "bytes": 1338383,
     "poster": "abertura-poster.jpg"
   }
 }
