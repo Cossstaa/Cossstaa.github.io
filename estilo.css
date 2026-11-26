@@ -1,0 +1,375 @@
+/* Book do Wesley, v2. A moldura é neutra; cada capítulo veste a cor, a letra e o gesto do cliente.
+   Todo movimento vem da rolagem (--p, de 0 a 1, posto pelo book.js); sem JS ou com movimento reduzido, --p fica 1. */
+
+@font-face { font-family: 'Familjen Grotesk'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fontes/familjen-grotesk-normal-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Familjen Grotesk'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fontes/familjen-grotesk-normal-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Familjen Grotesk'; font-style: italic; font-weight: 400 700; font-display: swap; src: url('/fontes/familjen-grotesk-italic-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 300 700; font-display: swap; src: url('/fontes/fraunces-normal-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 300 700; font-display: swap; src: url('/fontes/fraunces-italic-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 800; font-display: swap; src: url('/fontes/barlow-condensed-800-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 900; font-display: swap; src: url('/fontes/barlow-condensed-900-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 700; font-display: swap; src: url('/fontes/barlow-condensed-700-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Libre Caslon Display'; font-weight: 400; font-display: swap; src: url('/fontes/libre-caslon-display-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Libre Caslon Text'; font-weight: 400; font-display: swap; src: url('/fontes/libre-caslon-text-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Libre Caslon Text'; font-style: italic; font-weight: 400; font-display: swap; src: url('/fontes/libre-caslon-text-latin-400-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Libre Caslon Text'; font-weight: 700; font-display: swap; src: url('/fontes/libre-caslon-text-latin-700-normal.woff2') format('woff2'); }
+
+@font-face { font-family: 'Yellowtail'; font-weight: 400; font-display: swap; src: url('/fontes/yellowtail-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Marcellus'; font-weight: 400; font-display: swap; src: url('/fontes/marcellus-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Shrikhand'; font-weight: 400; font-display: swap; src: url('/fontes/shrikhand-latin.woff2') format('woff2'); }
+
+:root {
+  --grafite: #232428;
+  --papel: #e8e6e1;
+  --fundo: var(--grafite);
+  --tinta: var(--papel);
+  --destaque: var(--papel);
+  --apoio: #3a3b40;
+  --fonte-moldura: 'Familjen Grotesk', system-ui, sans-serif;
+  --margem: clamp(20px, 5vw, 88px);
+  --troca: 700ms;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--fonte-moldura);
+  font-size: 18px;
+  line-height: 1.5;
+  background: var(--pagina-fundo, var(--grafite));
+  color: var(--pagina-tinta, var(--papel));
+  transition: background-color var(--troca) ease, color var(--troca) ease;
+  -webkit-font-smoothing: antialiased;
+}
+img, video { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+p, li { text-wrap: pretty; }
+p { margin: 0; }
+
+/* Abertura: um corte de cada trabalho. Em corte seco, a página e a promessa vestem a cor e a letra do cliente que está passando. */
+.abertura {
+  height: 100vh; min-height: 560px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(40px, 5vw, 110px);
+  padding: var(--margem);
+  background: var(--ab-fundo, var(--grafite));
+  color: var(--ab-tinta, var(--papel));
+}
+.rolo { margin: 0; min-height: 0; }
+.rolo video { height: calc(100vh - 2 * var(--margem)); min-height: 0; width: auto; aspect-ratio: 9 / 16; object-fit: cover; }
+.apresenta { display: grid; grid-template-rows: auto auto 1fr; align-content: start; min-height: 0; max-width: 1200px; }
+.apresenta h1 { margin: 0 0 .5em; font-size: clamp(22px, 1.6vw, 28px); line-height: 1.2; font-weight: 700; }
+.apresenta p { font-size: clamp(19px, 1.5vw, 24px); line-height: 1.38; max-width: 30ch; }
+.promessa {
+  align-self: end; max-width: 13ch !important;
+  font-size: clamp(54px, 7vw, 150px) !important; line-height: .98 !important;
+  color: var(--ab-destaque, currentColor);
+  font-family: var(--fonte-moldura); font-weight: 700; letter-spacing: -.025em;
+  text-wrap: balance;
+}
+[data-veste="role"] .promessa { font-family: 'Barlow Condensed'; font-weight: 900; text-transform: uppercase; letter-spacing: -.005em; line-height: .9 !important; max-width: 11ch !important; font-size: clamp(60px, 7.6vw, 160px) !important; }
+[data-veste="iago"] .promessa { font-family: 'Libre Caslon Display'; font-weight: 400; letter-spacing: -.01em; line-height: 1.02 !important; }
+[data-veste="anderson"] .promessa { font-family: 'Yellowtail'; font-weight: 400; letter-spacing: 0; line-height: 1.08 !important; max-width: 14ch !important; }
+[data-veste="cheirin"] .promessa { font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-variation-settings: 'opsz' 144; letter-spacing: -.015em; line-height: 1.02 !important; }
+
+/* Capítulos: o que é comum */
+.capitulo {
+  --p: 1;
+  position: relative;
+  background: var(--fundo);
+  color: var(--tinta);
+  padding: clamp(72px, 12vh, 140px) var(--margem);
+  font-family: var(--fonte-texto, var(--fonte-moldura));
+}
+.titulo {
+  font-family: var(--fonte-titulo, var(--fonte-moldura));
+  font-weight: 400;
+  font-size: clamp(48px, 6.4vw, 104px);
+  line-height: .92;
+  margin: 0 0 .45em;
+  color: var(--destaque);
+}
+.linha, .precisava, .achado { font-size: 20px; line-height: 1.5; max-width: 30em; }
+.linha { margin-bottom: 1.2em; }
+.precisava { margin-bottom: 1.2em; }
+.achado { margin-bottom: 1.2em; }
+
+figure { margin: 0; }
+figcaption { font-family: var(--fonte-moldura); font-size: 15px; margin-top: 12px; display: flex; align-items: baseline; gap: 16px; }
+figcaption span { opacity: .9; }
+.video { position: relative; }
+.video video { width: 100%; height: 100%; object-fit: contain; }
+.obra .video.principal { height: 84vh; width: auto; aspect-ratio: 9 / 16; }
+.som { white-space: nowrap; font-family: var(--fonte-moldura); font-size: 15px; font-weight: 600; padding: 0; border: 0; background: none; color: var(--destaque); text-decoration: underline; text-underline-offset: .25em; }
+.som[aria-pressed="true"] { text-decoration-thickness: 3px; }
+
+.pecas { margin-top: clamp(48px, 8vh, 96px); display: flex; align-items: end; gap: 24px; flex-wrap: wrap; }
+.pecas ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; }
+.miniatura { display: block; padding: 0; border: 0; background: none; }
+.miniatura img { height: 104px; width: auto; transition: transform .25s ease; }
+.miniatura:hover img, .miniatura:focus-visible img { transform: translateY(-4px); }
+.ver-tudo-botao { font-family: var(--fonte-moldura); font-size: 16px; font-weight: 600; background: none; border: 0; padding: 6px 0; margin-top: 1.6em; color: var(--destaque); border-bottom: 2px solid currentColor; }
+
+/* DOISS: corda. Uma corda branca e uma azul correm ao lado do vídeo, esticando com a rolagem; o que foi feito fica preso nelas. */
+.cap-doiss { overflow: clip; }
+.palco-corda { display: grid; grid-template-columns: minmax(0, 1fr) auto 64px minmax(0, 16em); align-items: start; }
+.palco-corda .relato { padding-top: 4vh; max-width: 30em; margin-right: clamp(32px, 4vw, 72px); }
+.palco-corda .obra { position: sticky; top: 8vh; margin-right: 18px; }
+.cordas { align-self: stretch; position: relative; margin: calc(-1 * clamp(72px, 12vh, 140px)) 0 0; }
+.cordas i { position: absolute; top: 0; bottom: 0; transform-origin: top; transform: scaleY(var(--p)); }
+.cordas i:first-child { left: 22px; width: 2px; background: #f2eee6; }
+.cordas i:last-child { left: 36px; width: 4px; background: var(--destaque); }
+.nos { list-style: none; margin: 0; padding: 0 0 0 24px; align-self: center; font-size: 16px; line-height: 1.4; }
+.nos li { position: relative; padding: .6em 0; }
+.nos li::before { content: ''; position: absolute; left: -48px; top: 1.3em; width: 40px; height: 2px; background: var(--destaque); transform-origin: left; transform: scaleX(clamp(0, calc((var(--p) - .3) * 3), 1)); }
+.titulo-doiss { display: flex; flex-direction: column; gap: .22em; }
+.titulo-doiss img { width: min(100%, 420px); }
+.titulo-doiss span { font-family: var(--fonte-moldura); font-size: .28em; letter-spacing: .5em; color: var(--tinta); text-transform: uppercase; }
+
+/* Rolê: letreiro. As peças em ordem de campanha; o letreiro torto do logo assenta no lugar conforme se rola. */
+.titulo-role { margin: 0 0 .5em; }
+.titulo-role img { width: min(446px, 26vw); transform-origin: 0 100%; transform: rotate(calc((1 - var(--p)) * -8deg)); }
+.palco-letreiro {
+  display: grid; grid-template-columns: auto auto minmax(0, 1fr); grid-template-rows: auto 1fr;
+  grid-template-areas: "a b texto" "a c texto";
+  gap: clamp(20px, 2.4vw, 44px); align-items: start;
+}
+.palco-letreiro .peca-1 { grid-area: a; }
+.palco-letreiro .peca-2 { grid-area: b; }
+.palco-letreiro .peca-3 { grid-area: c; width: min-content; }
+.palco-letreiro .relato { grid-area: texto; max-width: 30em; padding-top: 2vh; }
+.palco-letreiro .peca-1 .video.principal { height: 82vh; }
+.palco-letreiro .peca-2 .video.principal { height: 44vh; }
+.palco-letreiro .peca-3 .video.principal { width: calc(44vh * 9 / 16 * 1.9); height: auto; }
+.palco-letreiro .plano { margin-top: 1.2em; padding-top: 1em; border-top: 2px solid var(--destaque); font-size: 17px; }
+
+/* Iago: janela. O retângulo do símbolo cresce com os posts dentro até virar a tela; o nome vem junto desde o começo. */
+.cap-iago { padding: 0 0 clamp(72px, 12vh, 140px); }
+.janela-curso { height: 230vh; }
+.janela-palco {
+  --e: clamp(0, calc(var(--p) / .62), 1);
+  --s: calc(.2 + .8 * var(--e));
+  position: sticky; top: 0; height: 100vh; overflow: hidden; display: grid; place-items: center;
+}
+.janela-quadro {
+  position: relative; padding: 18px; border: calc(2px / var(--s)) solid var(--destaque);
+  transform: scale(var(--s)); transform-origin: center;
+}
+.janela-quadro .grade-obra { display: grid; grid-template-columns: repeat(3, auto); gap: 10px; opacity: clamp(0, calc((var(--e) - .28) * 3), 1); }
+.janela-quadro .grade-obra img { height: calc((100vh - 2 * var(--margem) - 46px) / 2); width: auto; }
+.janela-monograma { position: absolute; inset: 0; display: grid; place-items: center; color: var(--destaque); opacity: clamp(0, calc(1 - var(--e) * 2.6), 1); }
+.janela-monograma svg { width: 62%; height: auto; }
+.janela-nome {
+  position: absolute; left: 0; right: 0; top: calc(50% + 13vh); text-align: center;
+  font-family: 'Libre Caslon Display'; font-size: clamp(40px, 4vw, 64px); color: var(--destaque);
+  opacity: clamp(0, calc(1 - var(--e) * 4), 1);
+}
+.cap-iago > .legenda { font-family: var(--fonte-moldura); font-size: 15px; opacity: .9; text-align: center; margin: 12px 0 0; }
+.cap-iago > .relato { max-width: 38em; margin: 0 auto; padding: clamp(72px, 12vh, 140px) var(--margem) 0; box-sizing: content-box; }
+.cap-iago .titulo { font-size: clamp(64px, 8vw, 128px); margin-bottom: .5em; }
+.cap-iago .titulo { text-align: left; }
+.fatos { list-style: none; margin: 1.6em 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1em 2.4em; font-style: italic; font-size: 17px; line-height: 1.5; }
+.cap-iago .pecas { max-width: 38em; margin: clamp(40px, 6vh, 72px) auto 0; padding: 0 var(--margem); box-sizing: content-box; justify-content: space-between; }
+.cap-iago .pecas .ver-tudo-botao { margin-top: 0; }
+.cap-iago .miniatura img { height: 96px; width: 77px; object-fit: cover; }
+.cap-iago .pecas { align-items: center; }
+
+/* Anderson: caminho. A rolagem da página rola o site dele junto; ao lado, o caminho da compra. */
+.palco-caminho { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(40px, 7vw, 140px); align-items: start; }
+.palco-caminho .obra { position: sticky; top: 8vh; }
+.palco-caminho .relato { max-width: 36em; padding-top: 4vh; }
+.titulo-anderson { display: flex; flex-direction: column; line-height: .9; }
+.titulo-anderson .assina { font-family: 'Yellowtail'; font-size: 1.15em; letter-spacing: 0; transform: rotate(-4deg); transform-origin: left bottom; }
+.titulo-anderson .casa { font-family: 'Barlow Condensed'; font-weight: 800; text-transform: uppercase; font-size: .26em; letter-spacing: .32em; color: var(--tinta); margin: .5em 0 0 .3em; }
+.passos { list-style: none; margin: 2.2em 0 2.4em; padding: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 1.1em; }
+.passos li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; padding: .55em 0; }
+.feito-texto { font-size: 20px; line-height: 1.5; max-width: 30em; }
+.passos li { font-size: 16px; }
+.passos b { font-size: 1.7em; }
+.passos b { font-family: 'Shrikhand'; font-weight: 400; line-height: 1; color: var(--destaque); white-space: nowrap; }
+.passos span { max-width: 26em; }
+
+/* Cheirin: mesa. Toldo listrado que desce com a rolagem e cardápio simétrico em volta do celular. */
+.cap-cheirin { padding-top: calc(clamp(72px, 12vh, 140px) + 40px); }
+.toldo {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: calc(clamp(0, calc(var(--p) / .4), 1) * 72px);
+  background: repeating-linear-gradient(90deg, #22301b 0 34px, #3a4f2e 34px 68px);
+  -webkit-mask: radial-gradient(17px at 17px 100%, #0000 97%, #000) 0 0 / 34px 100%;
+          mask: radial-gradient(17px at 17px 100%, #0000 97%, #000) 0 0 / 34px 100%;
+}
+.cabeca { text-align: center; margin: 0 auto clamp(40px, 7vh, 80px); max-width: 36em; }
+.cabeca .linha { margin: 0 auto; }
+.titulo-cheirin { font-variation-settings: 'opsz' 144; letter-spacing: -.01em; font-size: clamp(64px, 8vw, 132px); margin-bottom: .3em; }
+.titulo-cheirin em { font-style: italic; }
+.palco-mesa { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(32px, 5vw, 96px); align-items: center; }
+.palco-mesa .lado:first-child { text-align: right; justify-self: end; max-width: 22em; }
+.palco-mesa .lado:last-child { max-width: 24em; }
+.palco-mesa .obra .video.principal { height: 78vh; }
+.palco-mesa .obra figcaption { justify-content: center; }
+.cap-cheirin .precisava { font-family: 'Fraunces'; font-style: italic; font-size: 1.5em; line-height: 1.3; opacity: 1; }
+.cardapio { list-style: none; margin: 1.4em 0 0; padding: 0; font-family: 'Fraunces'; font-style: italic; font-size: 19px; line-height: 1.35; }
+.cardapio li { padding: .3em 0; }
+.rodape-mesa { text-align: center; margin-top: clamp(32px, 5vh, 56px); }
+
+/* Fechamento e contato */
+.fecho { max-width: 1240px; }
+.fecho-texto { column-count: 2; column-gap: clamp(40px, 5vw, 96px); }
+.fecho-texto p { break-inside: avoid; }
+.fecho h2 { font-family: 'Marcellus'; font-weight: 400; text-transform: uppercase; font-size: clamp(44px, 5vw, 84px); line-height: 1; letter-spacing: .02em; margin: 0 0 .6em; color: var(--apoio); }
+.fecho h2 span { display: block; color: var(--destaque); }
+.fecho p { font-size: 21px; line-height: 1.55; margin: 0 0 1em; max-width: 36em; }
+.cap-fechamento .fecho-texto p:first-child { font-size: 26px; line-height: 1.4; color: var(--apoio); }
+
+.contato { background: var(--fundo); color: var(--tinta); padding: 0 var(--margem) clamp(72px, 12vh, 140px); }
+.contato h2 { font-size: 22px; font-weight: 500; margin: 0 0 .6em; }
+.contato-linha { display: flex; align-items: center; gap: clamp(24px, 4vw, 64px); flex-wrap: wrap; }
+.whats { display: inline-block; font-size: clamp(44px, 6vw, 96px); font-weight: 700; letter-spacing: -.03em; line-height: 1; color: var(--apoio); text-decoration: none; border-bottom: 4px solid currentColor; padding-bottom: .12em; }
+.contato p { margin: 1.2em 0 0; }
+.qr { width: 132px; padding: 12px; background: #fff; }
+.qr svg { display: block; width: 100%; height: auto; }
+
+/* Ver todo o material */
+.ver-tudo {
+  width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 28px var(--margem);
+  border: 0; background: var(--fundo); color: var(--tinta);
+  display: none; grid-template-rows: auto 1fr auto auto; gap: 14px;
+}
+.ver-tudo[open] { display: grid; }
+.ver-tudo::backdrop { background: rgba(0,0,0,.6); }
+.vt-topo { display: flex; align-items: baseline; gap: 20px; }
+.vt-nome { margin: 0; font-family: var(--fonte-titulo, var(--fonte-moldura)); font-size: 34px; font-weight: 400; color: var(--destaque); }
+.vt-conta { opacity: .7; font-size: 15px; }
+.vt-fechar { margin-left: auto; background: none; border: 1px solid currentColor; border-radius: 999px; padding: 8px 18px; }
+.vt-palco { display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; min-height: 0; }
+.vt-midia { height: 100%; min-height: 0; display: grid; place-items: center; }
+.vt-midia img, .vt-midia video { max-height: 100%; max-width: 100%; object-fit: contain; }
+.vt-ant, .vt-prox { background: none; border: 0; font-size: 48px; line-height: 1; height: 100%; }
+.vt-legenda { text-align: center; font-size: 15px; min-height: 1.5em; }
+.vt-grade { list-style: none; margin: 0; padding: 4px 0; display: flex; gap: 8px; overflow-x: auto; }
+.vt-grade button { padding: 0; border: 2px solid transparent; background: none; }
+.vt-grade button[aria-current="true"] { border-color: var(--destaque); }
+.vt-grade img { height: 64px; width: auto; }
+
+/* Celular: tudo empilhado, sem rolagem presa. */
+@media (max-width: 820px) {
+  body { font-size: 17px; }
+  .abertura { height: auto; grid-template-columns: 1fr; gap: 28px; }
+  .apresenta { order: 1; }
+  .rolo { order: 2; }
+  .promessa { margin-top: .6em; font-size: clamp(44px, 12vw, 64px) !important; min-height: 4.6em; align-self: start; }
+  .qr, .contato .camera { display: none; }
+  .passos li { grid-template-columns: 1fr; gap: .2em; }
+  .passos { grid-template-columns: 1fr; }
+  .rolo video { height: 62vh; margin: 0 auto; }
+  .palco-corda, .palco-caminho, .palco-mesa { grid-template-columns: 1fr; gap: 28px; }
+  .fecho-texto { column-count: 1; }
+  .cordas { display: none; }
+  .nos { padding: 0; }
+  .nos li::before { display: none; }
+  .palco-corda .relato { margin: 0; }
+  .fatos { grid-template-columns: 1fr; }
+  .titulo-role img { width: 70vw; }
+  .obra, .palco-corda .obra, .palco-caminho .obra { position: static; order: -1; }
+  .obra .video.principal, .palco-mesa .obra .video.principal, .palco-letreiro .video.principal { height: auto !important; width: 100% !important; max-height: none; }
+  .obra { justify-self: stretch; }
+  .palco-corda .obra { order: 0; }
+  .cap-iago { display: flex; flex-direction: column; }
+  .cap-iago > .relato { order: -1; padding-top: 0; padding-bottom: 32px; }
+  .janela-quadro .grade-obra { grid-template-columns: 1fr !important; }
+  .palco-mesa .lado:first-child { text-align: left; justify-self: stretch; }
+  .palco-letreiro { grid-template-columns: 1fr; grid-template-rows: auto; grid-template-areas: "texto" "a" "b" "c"; }
+  .palco-letreiro .peca-2 .video.principal, .palco-letreiro .peca-3 .video.principal { width: 100%; height: auto; }
+  .palco-letreiro .peca-3, .palco-letreiro .peca-2 { width: auto; align-self: start; }
+  .palco-letreiro .peca-3 figcaption { white-space: normal; }
+  .janela-curso { height: auto; }
+  .janela-palco { position: static; height: auto; padding: 0 var(--margem); }
+  .janela-quadro { transform: none; border-width: 2px; padding: 8px; }
+  .janela-quadro .grade-obra { opacity: 1; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .janela-quadro .grade-obra img { height: auto; width: 100%; }
+  .janela-monograma, .janela-nome { display: none; }
+  .cap-iago { padding-top: clamp(72px, 12vh, 140px); }
+  .miniatura img { height: 76px; }
+  .pecas ul { overflow-x: auto; max-width: 100%; }
+  .vt-palco { grid-template-columns: 36px 1fr 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* Impressão e PDF: uma folha por capítulo, cores do cliente, tudo parado no estado final, sem diálogo nem botões. */
+@page { size: A4 landscape; margin: 0; }
+@media print {
+  html, body { background: var(--grafite) !important; font-size: 11pt; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .capitulo { --p: 1 !important; }
+  .js .capitulo { background: var(--fundo) !important; color: var(--tinta) !important; }
+  .abertura, .capitulo, .contato { height: 210mm; min-height: 0; overflow: hidden; break-after: page; padding: 14mm 16mm; }
+  .abertura { padding: 0; }
+  .abertura { padding: 12mm 16mm; gap: 10mm; }
+  .apresenta h1 { font-size: 18pt; }
+  .apresenta p { font-size: 14pt; }
+  .promessa { font-size: 44pt !important; }
+  .rolo video { height: 186mm; }
+  .titulo { font-size: 38pt; }
+  .linha { font-size: 13pt; margin-bottom: 1em; }
+  .precisava { margin-bottom: .8em; }
+  .achado { margin-bottom: .9em; font-size: 12.5pt; }
+  .obra, .palco-corda .obra, .palco-caminho .obra { position: static; }
+  .obra img, .obra .principal, .obra .video.principal { height: 150mm !important; width: auto; max-width: 100%; }
+  figcaption, .pecas, .som, .ver-tudo, .ver-tudo-botao { display: none !important; }
+  .assista { display: flex; gap: 10px; align-items: center; font-size: 9pt; margin: 6px 0 0; }
+  .assista a { color: inherit; }
+  .qr-mini { display: block; width: 18mm; background: #fff; padding: 2mm; }
+  .qr-mini svg { display: block; width: 100%; height: auto; }
+
+  .cap-doiss { overflow: clip; }
+.palco-corda { grid-template-columns: minmax(0, 1fr) 40px auto minmax(0, 13em); }
+  .cordas { margin: -14mm 0; }
+  .palco-corda .relato, .palco-caminho .relato { padding-top: 0; }
+  .palco-corda .obra img { max-width: none; width: auto; }
+  .palco-corda { grid-template-columns: minmax(0, 1fr) auto 40px minmax(0, 13em); }
+  .palco-corda .feito { padding-bottom: 0; }
+
+  .titulo-role { font-size: 54pt; }
+  .palco-letreiro .peca-1 .principal { height: 120mm !important; }
+  .palco-letreiro .peca-2 .principal { height: 62mm !important; }
+  .palco-letreiro .peca-3 .principal { height: auto !important; width: 70mm !important; }
+  .palco-letreiro .peca-3 { width: 70mm; }
+  .palco-letreiro .peca-2 { width: 36mm; }
+  .cap-iago > .legenda { display: none; }
+  .cap-iago { display: grid; grid-template-columns: auto 100mm; gap: 10mm; align-items: center; padding: 14mm 16mm; }
+  .janela-curso, .janela-palco { height: auto; position: static; overflow: visible; }
+  .janela-quadro { transform: none; border-width: 1.5px; padding: 3mm; }
+  .janela-quadro .grade-obra { opacity: 1; gap: 3mm; }
+  .janela-quadro .grade-obra img { height: 80mm; }
+  .janela-monograma, .janela-nome { display: none; }
+  .titulo-role img { transform: none; width: 90mm; }
+  .ver-tudo-botao, .cap-iago .pecas { display: none !important; }
+  .cap-iago > .relato { padding: 0; margin: 0; }
+  .cap-iago .titulo { text-align: left; font-size: 38pt; }
+  .cap-iago .linha, .fatos { font-size: 10pt; line-height: 1.45; }
+  .linha, .precisava, .achado { font-size: 12pt; }
+
+  .palco-caminho { gap: 14mm; }
+  .passos { margin: 1em 0; }
+  .passos b { font-size: 1.6em; }
+
+  .cap-cheirin { padding-top: 22mm; }
+  .toldo { height: 14mm; }
+  .cabeca { margin-bottom: 6mm; }
+  .titulo-cheirin { font-size: 40pt; margin-bottom: .1em; }
+  .palco-mesa .obra img, .palco-mesa .obra .principal { height: 140mm !important; }
+
+  .cap-fechamento { height: 140mm; break-after: avoid; }
+  .contato { height: 70mm; padding-top: 0; }
+  .fecho p { font-size: 13pt; }
+  .cap-fechamento .fecho-texto p:first-child { font-size: 16pt; }
+  .fecho h2 { font-size: 40pt; }
+  .whats { font-size: 48pt; }
+}

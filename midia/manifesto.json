@@ -1,0 +1,510 @@
+{
+  "doiss/previa.mp4": {
+    "tipo": "video",
+    "largura": 1080,
+    "altura": 1920,
+    "codec": "h264",
+    "duracao": 17.9,
+    "audio": true,
+    "bytes": 10168933,
+    "poster": "doiss/previa-poster.jpg",
+    "capa": 17.6
+  },
+  "role/anuncio-30s-celular.mp4": {
+    "tipo": "video",
+    "largura": 1080,
+    "altura": 1920,
+    "codec": "h264",
+    "duracao": 29.933333,
+    "audio": true,
+    "bytes": 16182069,
+    "poster": "role/anuncio-30s-celular-poster.jpg",
+    "capa": 14
+  },
+  "role/anuncio-30s-telao.mp4": {
+    "tipo": "video",
+    "largura": 1920,
+    "altura": 1080,
+    "codec": "h264",
+    "duracao": 29.866667,
+    "audio": true,
+    "bytes": 17966000,
+    "poster": "role/anuncio-30s-telao-poster.jpg",
+    "capa": 16
+  },
+  "role/anuncio-15s-celular.mp4": {
+    "tipo": "video",
+    "largura": 1080,
+    "altura": 1920,
+    "codec": "h264",
+    "duracao": 14.866667,
+    "audio": true,
+    "bytes": 8975172,
+    "poster": "role/anuncio-15s-celular-poster.jpg",
+    "capa": 14
+  },
+  "role/vendas-abertas.mp4": {
+    "tipo": "video",
+    "largura": 1080,
+    "altura": 1920,
+    "codec": "h264",
+    "duracao": 14.866667,
+    "audio": true,
+    "bytes": 9382569,
+    "poster": "role/vendas-abertas-poster.jpg",
+    "capa": 14
+  },
+  "role/painel.mp4": {
+    "tipo": "video",
+    "largura": 760,
+    "altura": 512,
+    "codec": "h264",
+    "duracao": 30,
+    "audio": true,
+    "bytes": 7045032,
+    "poster": "role/painel-poster.jpg",
+    "capa": 5
+  },
+  "doiss/arte-oficial.jpg": {
+    "tipo": "imagem",
+    "largura": 1206,
+    "altura": 1439,
+    "bytes": 43703
+  },
+  "role/lote1-feed.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1350,
+    "bytes": 267366
+  },
+  "role/lote1-stories.jpg": {
+    "tipo": "imagem",
+    "largura": 900,
+    "altura": 1600,
+    "bytes": 202381
+  },
+  "iago/perfil-antes.jpg": {
+    "tipo": "imagem",
+    "largura": 900,
+    "altura": 716,
+    "bytes": 62701
+  },
+  "iago/perfil-depois.jpg": {
+    "tipo": "imagem",
+    "largura": 900,
+    "altura": 1133,
+    "bytes": 180111
+  },
+  "anderson/site-computador.jpg": {
+    "tipo": "imagem",
+    "largura": 1100,
+    "altura": 688,
+    "bytes": 77683
+  },
+  "anderson/site-celular.jpg": {
+    "tipo": "imagem",
+    "largura": 390,
+    "altura": 844,
+    "bytes": 59226
+  },
+  "cheirin/site-computador.jpg": {
+    "tipo": "imagem",
+    "largura": 1100,
+    "altura": 688,
+    "bytes": 69224
+  },
+  "cheirin/site-celular.jpg": {
+    "tipo": "imagem",
+    "largura": 390,
+    "altura": 844,
+    "bytes": 49484
+  },
+  "iago/pecas/destaque-disponiveis.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1080,
+    "bytes": 43214
+  },
+  "iago/pecas/foto-perfil.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1080,
+    "bytes": 37581
+  },
+  "iago/pecas/post-01.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 206455
+  },
+  "iago/pecas/post-02-1.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 181311
+  },
+  "iago/pecas/post-02-2.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 198230
+  },
+  "iago/pecas/post-02-3.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 129700
+  },
+  "iago/pecas/post-02-4.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 154017
+  },
+  "iago/pecas/post-02-5.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 132969
+  },
+  "iago/pecas/post-02-6.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 106397
+  },
+  "iago/pecas/post-03-1.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 414795
+  },
+  "iago/pecas/post-03-2.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 195393
+  },
+  "iago/pecas/post-03-3.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 345615
+  },
+  "iago/pecas/post-03-4.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 404169
+  },
+  "iago/pecas/post-03-5.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 437227
+  },
+  "iago/pecas/post-03-6.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 147357
+  },
+  "iago/pecas/post-03-7.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 346407
+  },
+  "iago/pecas/post-03-8.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 103880
+  },
+  "iago/pecas/post-04-1.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 89112
+  },
+  "iago/pecas/post-04-2.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 119939
+  },
+  "iago/pecas/post-04-3.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 100430
+  },
+  "iago/pecas/post-04-4.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 113495
+  },
+  "iago/pecas/post-04-5.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 122130
+  },
+  "iago/pecas/post-05.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 248047
+  },
+  "iago/pecas/post-06-1.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 163254
+  },
+  "iago/pecas/post-06-2.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 140195
+  },
+  "iago/pecas/post-06-3.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 184418
+  },
+  "iago/pecas/post-06-4.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 153872
+  },
+  "iago/pecas/post-07-1.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 236889
+  },
+  "iago/pecas/post-07-2.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 112398
+  },
+  "iago/pecas/post-07-3.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 189972
+  },
+  "iago/pecas/post-07-4.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 157100
+  },
+  "iago/pecas/post-07-5.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 160423
+  },
+  "iago/pecas/post-07-6.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 131116
+  },
+  "iago/pecas/post-07-7.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 113684
+  },
+  "iago/pecas/post-08-1.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 206634
+  },
+  "iago/pecas/post-08-2.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 132841
+  },
+  "iago/pecas/post-08-3.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 332430
+  },
+  "iago/pecas/post-08-4.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 249785
+  },
+  "iago/pecas/post-08-5.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 164019
+  },
+  "iago/pecas/post-08-6.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 151012
+  },
+  "iago/pecas/post-08-7.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 100971
+  },
+  "iago/pecas/post-09.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 141029
+  },
+  "iago/pecas/post-10-1.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 222372
+  },
+  "iago/pecas/post-10-2.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 233886
+  },
+  "iago/pecas/post-10-3.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 218230
+  },
+  "iago/pecas/post-10-4.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 258751
+  },
+  "iago/pecas/post-10-5.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 237943
+  },
+  "iago/pecas/post-10-6.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 257540
+  },
+  "iago/pecas/post-10-7.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 195655
+  },
+  "iago/pecas/post-10-8.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 166853
+  },
+  "iago/pecas/post-10-9.jpg": {
+    "tipo": "imagem",
+    "largura": 1080,
+    "altura": 1440,
+    "bytes": 99734
+  },
+  "iago/pecas/stories-disponiveis-delta-1.jpg": {
+    "tipo": "imagem",
+    "largura": 900,
+    "altura": 1600,
+    "bytes": 192267
+  },
+  "iago/pecas/stories-disponiveis-delta-2.jpg": {
+    "tipo": "imagem",
+    "largura": 900,
+    "altura": 1600,
+    "bytes": 121986
+  },
+  "iago/pecas/stories-disponiveis-delta-3.jpg": {
+    "tipo": "imagem",
+    "largura": 900,
+    "altura": 1600,
+    "bytes": 95083
+  },
+  "iago/pecas/stories-disponiveis-serena-1.jpg": {
+    "tipo": "imagem",
+    "largura": 900,
+    "altura": 1600,
+    "bytes": 221963
+  },
+  "iago/pecas/stories-disponiveis-serena-2.jpg": {
+    "tipo": "imagem",
+    "largura": 900,
+    "altura": 1600,
+    "bytes": 191228
+  },
+  "iago/pecas/stories-disponiveis-serena-3.jpg": {
+    "tipo": "imagem",
+    "largura": 900,
+    "altura": 1600,
+    "bytes": 271963
+  },
+  "doiss/logo.svg": {
+    "tipo": "imagem",
+    "bytes": 77418
+  },
+  "iago/simbolo.svg": {
+    "tipo": "imagem",
+    "bytes": 287
+  },
+  "role/logo.png": {
+    "tipo": "imagem",
+    "bytes": 31651
+  },
+  "anderson/site-rolagem.mp4": {
+    "tipo": "video",
+    "largura": 780,
+    "altura": 1688,
+    "codec": "h264",
+    "duracao": 10.4,
+    "audio": false,
+    "bytes": 14618630,
+    "poster": "anderson/site-rolagem-poster.jpg"
+  },
+  "cheirin/site-rolagem.mp4": {
+    "tipo": "video",
+    "largura": 780,
+    "altura": 1688,
+    "codec": "h264",
+    "duracao": 10.4,
+    "audio": false,
+    "bytes": 11495779,
+    "poster": "cheirin/site-rolagem-poster.jpg"
+  },
+  "doiss/logo-doiss.svg": {
+    "tipo": "imagem",
+    "bytes": 63704
+  },
+  "abertura.mp4": {
+    "tipo": "video",
+    "largura": 720,
+    "altura": 1280,
+    "codec": "h264",
+    "duracao": 9,
+    "audio": false,
+    "bytes": 1213466,
+    "poster": "abertura-poster.jpg"
+  }
+}
